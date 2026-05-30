@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./index.css";
+import Main from "./components/Main";
 
 //Rus
 // 1. Создайте отдельные компоненты:
@@ -72,56 +73,6 @@ import "./index.css";
 //    - Use the component composition technique to pass data and functions directly between components.
 //    - This approach avoids passing props through intermediate components like Main.
 */
-function Main({ isModalOpen, setIsModalOpen }) {
-  return (
-    <div className="app">
-      <h1 className="title">Universal Modal Component</h1>
-      <button className="button" onClick={() => setIsModalOpen(true)}>
-        Open Modal
-      </button>
-
-      {isModalOpen && <Modal setIsModalOpen={setIsModalOpen} />}
-    </div>
-  );
-}
-
-function Button({ variant, onClick, children }) {
-  return (
-    <button onClick={onClick} className={`${variant}Button`}>
-      {children}
-    </button>
-  );
-}
-
-function Modal({ setIsModalOpen }) {
-  return (
-    <div className="overlay" onClick={() => setIsModalOpen(false)}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <Button variant="close" onClick={() => setIsModalOpen(false)}>
-          &times;
-        </Button>
-        <h2 className="modalHeader">Confirm Your Action</h2>
-        <div className="modalBody">
-          Are you sure you want to proceed? This action cannot be undone.
-        </div>
-        <div className="modalFooter">
-          <Button variant="secondary" onClick={() => setIsModalOpen(false)}>
-            Cancel
-          </Button>
-          <Button
-            variant="primary"
-            onClick={() => {
-              alert("Ok");
-              setIsModalOpen(false);
-            }}
-          >
-            Yes, Continue
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
