@@ -1,11 +1,11 @@
 import Button from "./Button";
 
-function Modal({ title, content, showCloseButton, setIsModalOpen }) {
+function Modal({ title, content, showCloseButton, toggleModal }) {
   return (
-    <div className="overlay" onClick={() => setIsModalOpen(false)}>
+    <div className="overlay" onClick={() => toggleModal(false)}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         {showCloseButton && (
-          <Button variant="close" onClick={() => setIsModalOpen(false)}>
+          <Button variant="close" handleClick={() => toggleModal(false)}>
             &times;
           </Button>
         )}
@@ -13,15 +13,14 @@ function Modal({ title, content, showCloseButton, setIsModalOpen }) {
         <div className="modalBody">{content}</div>
         <div className="modalFooter">
           {showCloseButton && (
-            <Button variant="secondary" onClick={() => setIsModalOpen(false)}>
+            <Button variant="secondary" handleClick={() => toggleModal(false)}>
               Cancel
             </Button>
           )}
           <Button
             variant="primary"
-            onClick={() => {
-              alert("Ok");
-              setIsModalOpen(false);
+            handleClick={() => {
+              toggleModal(false, alert("Ok"));
             }}
           >
             Yes, Continue

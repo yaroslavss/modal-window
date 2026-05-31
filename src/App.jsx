@@ -77,7 +77,12 @@ import Main from "./components/Main";
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  return <Main isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />;
+  function toggleModal(state, f) {
+    if (typeof f === "function") f();
+    setIsModalOpen(state);
+  }
+
+  return <Main isModalOpen={isModalOpen} toggleModal={toggleModal} />;
 }
 
 export default App;

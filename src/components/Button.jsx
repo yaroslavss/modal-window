@@ -1,6 +1,6 @@
-function Button({ variant, onClick, children }) {
+function Button({ variant, handleClick, children }) {
   return (
-    <button onClick={onClick} className={`${variant}Button`}>
+    <button onClick={handleClick} className={`${variant}Button`}>
       {children}
     </button>
   );
