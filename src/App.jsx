@@ -1,6 +1,8 @@
 import { useState } from "react";
 import "./index.css";
 import Main from "./components/Main";
+import Button from "./components/Button";
+import Modal from "./components/Modal";
 
 //Rus
 // 1. Создайте отдельные компоненты:
@@ -82,7 +84,35 @@ function App() {
     setIsModalOpen(state);
   }
 
-  return <Main isModalOpen={isModalOpen} toggleModal={toggleModal} />;
+  return (
+    <Main>
+      <Button variant="primary" handleClick={() => toggleModal(true)}>
+        Open Modal
+      </Button>
+      {isModalOpen && (
+        <Modal
+          title="Confirm Your Action"
+          content="Are you sure you want to proceed? This action cannot be undone."
+          toggleModal={toggleModal}
+        >
+          <Button variant="close" handleClick={() => toggleModal(false)}>
+            &times;
+          </Button>
+          <Button variant="secondary" handleClick={() => toggleModal(false)}>
+            Cancel
+          </Button>
+          <Button
+            variant="primary"
+            handleClick={() => {
+              toggleModal(false, alert("Ok"));
+            }}
+          >
+            Yes, Continue
+          </Button>
+        </Modal>
+      )}
+    </Main>
+  );
 }
 
 export default App;
